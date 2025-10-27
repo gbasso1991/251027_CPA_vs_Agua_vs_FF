@@ -64,6 +64,28 @@ for a in [a1,a2,a3,a4]:
     a.legend()
     a.axhline(0,c='k',ls='-',lw=0.8)
 a4.set_xlabel('t (s)')
-# plt.savefig('TF_agua_500.png',dpi=300)
+plt.savefig('agua_congelamiento_descongelamiento.png',dpi=300)
 plt.show()
 # %%
+fig, (a1,a2,a3,a4)=plt.subplots(4,1,figsize=(10,10),constrained_layout=True)
+
+a1.plot(t_1,T_agua_1,'-',label='Agua')
+a1.plot(t_1,T_CPA_1,'-',c='tab:orange',label='CPA')
+
+a2.plot(t_2,T_agua_2,'-',label='Agua')
+a2.plot(t_2,T_CPA_2,'-',c='tab:orange',label='CPA')
+
+a3.plot(t_3,T_agua_3,'-',label='Agua')
+a3.plot(t_3,T_CPA_3,'-',c='tab:orange',label='CPA')
+a4.plot(t_4,T_agua_4,'-',label='Agua')
+a4.plot(t_4,T_CPA_4,'-',c='tab:orange',label='CPA')
+
+for a in [a1,a2,a3,a4]:
+    a.grid()
+    a.set_ylabel('T (°C)')
+    a.set_xlim(0,)
+    a.legend()
+    a.axhline(0,c='k',ls='-',lw=0.8)
+    a.set_xlabel('t (s)')
+plt.savefig('agua_congelamiento_descongelamiento_scale.png',dpi=300)
+plt.show()
